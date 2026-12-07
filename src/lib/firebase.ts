@@ -1,16 +1,16 @@
 import { initializeApp } from 'firebase/app';
-import { getDatabase } from 'firebase/database';
 import { initializeAuth } from 'firebase/auth';
+import { getDatabase } from 'firebase/database';
 import { persistence } from './authPersistence';
 
+// Read from .env locally and from repository variables in GitHub Actions.
+// EXPO_PUBLIC_ values are built into the bundle: configuration, not secrets. The rules protect the data.
 const firebaseConfig = {
-  apiKey: 'AIzaSyApeXHjJGppGcpcDdRNVM6HaX1E9aIWylc',
-  authDomain: 'iwamad-chat-a894b.firebaseapp.com',
-  databaseURL: 'https://iwamad-chat-a894b-default-rtdb.europe-west1.firebasedatabase.app',
-  projectId: 'iwamad-chat-a894b',
-  storageBucket: 'iwamad-chat-a894b.firebasestorage.app',
-  messagingSenderId: '601667129403',
-  appId: '1:601667129403:web:13c139de881751aee0cc1e',
+  apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  databaseURL: process.env.EXPO_PUBLIC_FIREBASE_DATABASE_URL,
+  projectId: process.env.EXPO_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.EXPO_PUBLIC_FIREBASE_APP_ID,
 };
 
 export const app = initializeApp(firebaseConfig);
